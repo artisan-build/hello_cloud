@@ -22,4 +22,5 @@ export PATH=/usr/lib/llvm-16/bin:/tmp/sdk:$PATH BLOOD_CPU=generic
     base64 -w0 og.png
     echo '" }'
 } > assets.blood
+blood pkg fetch
 blood build -o app
