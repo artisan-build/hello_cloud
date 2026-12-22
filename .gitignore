@@ -13,3 +13,5 @@
 /.zig-cache/
 /zig.tar.xz
 /zig-*-linux-*/
+/.blood/
+/assets.blood

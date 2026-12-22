@@ -1,0 +1,7 @@
+{
+  "language": "Blood",
+  "slug": "blood",
+  "framework": "pkg/http",
+  "image": "debian:bookworm-slim",
+  "build": "sh build.sh"
+}

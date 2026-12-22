@@ -1,0 +1,32 @@
+namespace hello
+
+priv struct Site { png: Vec<u8> }
+
+impl http.Handler for Site {
+    fn check_head(mut site: Self, head: http.RequestHead, rx: [u8], date: [u8], mut tx: std.bytes.Bytes) -> bool { true }
+
+    fn handle(mut site: Self, req: http.WireRequest, rx: [u8], date: [u8], close: bool, mut tx: std.bytes.Bytes) {
+        let start = req.head.target.off.to_u64()
+        let path = rx[start..start + req.head.path_len.to_u64()]
+        if std.bytes.eq(path, b"/og.png") {
+            http.write_bytes_response(mut tx, 200, "image/png", site.png.view_of(), date, close)
+        } else if std.bytes.eq(path, b"/") {
+            let host = http.header(rx, req.head, "host") ?? std.bytes.Span { off: 0, len: 0 }
+            let off = host.off.to_u64()
+            let name = std.text.from_utf8_lossy(rx[off..off + host.len.to_u64()])
+            let html = std.text.replace(page(), "{{HOST}}", std.text.replace(name, "\"", "&quot;"))
+            http.write_bytes_response(mut tx, 200, "text/html; charset=utf-8", html, date, close)
+        } else {
+            http.write_bytes_response(mut tx, 404, "text/plain", b"Not found\n", date, close)
+        }
+    }
+}
+
+pub fn main() needs { std.sys.Env, std.sys.Net, std.sys.Poll, std.sys.Clock } fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    let port = std.num.parse_u64(std.sys.Env.var("PORT") ?? "3000")?
+    let addr = std.sys.SocketAddr.v6(std.sys.Ipv6Addr.parse("::")?, port.to_u16())
+    let listener = std.sys.Net.listen(addr, std.sys.ListenOptions { backlog: 128 })?
+    defer std.sys.Net.close_quiet(move listener)
+    let site = Site { png: std.enc.base64_decode_vec(card(), .Standard)? }
+    http.serve_handler(listener, mut site, http.Config {}, 128)?
+}
