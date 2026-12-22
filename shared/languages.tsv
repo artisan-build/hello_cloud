@@ -4,6 +4,7 @@ rust	Rust	axum	https://hello-cloud-rust-lxx3gx.laravel.cloud
 zig	Zig	std.http.Server	https://hello-cloud-zig-tifwpj.laravel.cloud
 asm-arm64	aarch64 Assembly	raw Linux syscalls	https://hello-cloud-asm-arm64-savvq0.laravel.cloud
 ada	Ada	GNAT.Sockets	https://hello-cloud-ada-q6sndq.laravel.cloud
+blood	Blood	pkg/http	https://hello-cloud-blood-f6rsni.laravel.cloud
 bun	Bun	Bun.serve	https://hello-cloud-bun-v5rrkf.laravel.cloud
 c	C	hand-rolled BSD sockets	https://hello-cloud-c-ik7cwe.laravel.cloud
 csharp	C#	ASP.NET Core minimal API (NativeAOT)	https://hello-cloud-csharp-tt8sda.laravel.cloud

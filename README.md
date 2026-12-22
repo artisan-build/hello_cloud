@@ -1,7 +1,7 @@
 # hello_cloud
 
-**Laravel Cloud will run any Linux binary you like.** 38 branches, 38 Laravel
-Cloud environments, 38 native `linux/arm64` binaries, all serving the same
+**Laravel Cloud will run any Linux binary you like.** 39 branches, 39 Laravel
+Cloud environments, 39 native `linux/arm64` binaries, all serving the same
 "Hello from {language}" page. One of them is written in aarch64 assembly. One
 of them is COBOL. None of them is a container image.
 
@@ -35,7 +35,7 @@ main ───── the index, the shared template, the OG generator, the CI wo
  ├── rust ──── lang.json + Cargo.toml + src/main.rs
  ├── cobol ─── lang.json + hello.cob
  ├── forth ─── lang.json + hello.fs
- └── …         35 more, each branched from main
+ └── …         36 more, each branched from main
 ```
 
 **`main` is the honest control.** It is a real Go module, Cloud compiles and
@@ -61,7 +61,7 @@ publishes `app`, `app.sha256` and `VERSION` to a rolling release tagged
 `bin-<slug>`. Adding a language needs no CI changes: the toolchain is a
 container image named in data.
 
-**Cloud's build command is the same string on 36 of the 38:**
+**Cloud's build command is the same string on 37 of the 39:**
 
 ```
 sh .cloud/fetch-binary
@@ -88,6 +88,7 @@ matters once the process is up.
 | Zig | std.http.Server | [hello-cloud-zig-tifwpj.laravel.cloud](https://hello-cloud-zig-tifwpj.laravel.cloud) | [`zig`](https://github.com/artisan-build/hello_cloud/tree/zig) |
 | aarch64 Assembly | raw Linux syscalls | [hello-cloud-asm-arm64-savvq0.laravel.cloud](https://hello-cloud-asm-arm64-savvq0.laravel.cloud) | [`asm-arm64`](https://github.com/artisan-build/hello_cloud/tree/asm-arm64) |
 | Ada | GNAT.Sockets | [hello-cloud-ada-q6sndq.laravel.cloud](https://hello-cloud-ada-q6sndq.laravel.cloud) | [`ada`](https://github.com/artisan-build/hello_cloud/tree/ada) |
+| Blood | pkg/http | [hello-cloud-blood-f6rsni.laravel.cloud](https://hello-cloud-blood-f6rsni.laravel.cloud) | [`blood`](https://github.com/artisan-build/hello_cloud/tree/blood) |
 | Bun | Bun.serve | [hello-cloud-bun-v5rrkf.laravel.cloud](https://hello-cloud-bun-v5rrkf.laravel.cloud) | [`bun`](https://github.com/artisan-build/hello_cloud/tree/bun) |
 | C | hand-rolled BSD sockets | [hello-cloud-c-ik7cwe.laravel.cloud](https://hello-cloud-c-ik7cwe.laravel.cloud) | [`c`](https://github.com/artisan-build/hello_cloud/tree/c) |
 | C# | ASP.NET Core minimal API (NativeAOT) | [hello-cloud-csharp-tt8sda.laravel.cloud](https://hello-cloud-csharp-tt8sda.laravel.cloud) | [`csharp`](https://github.com/artisan-build/hello_cloud/tree/csharp) |
@@ -221,7 +222,7 @@ header.
   in any release. If you want this officially, ask them for a "binary" runtime
   or a repository Dockerfile.
 
-## Adding a 39th
+## Adding a 40th
 
 1. Branch from `main` (that is what puts `go.mod`, the template, `tools/sfx`
    and the workflow on your branch).
